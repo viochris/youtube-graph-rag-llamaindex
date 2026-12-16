@@ -121,7 +121,7 @@ If RAG or graphs are new to you, this table explains the terms used in the rest 
 | **Graph storage** | Neo4j (`Neo4jPropertyGraphStore`) | Stores the nodes, relationships, and embeddings, and serves the retrieval |
 | **Text embeddings** | `GoogleGenAIEmbedding` (`models/gemini-embedding-2`) | Embeds the graph nodes and each question |
 | **Reranking** | `SentenceTransformerRerank` (`cross-encoder/ms-marco-MiniLM-L-2-v2`) | Rescores the retrieved nodes and keeps the top 3 |
-| **LLM** | LiteLLM with `gemini/gemini-2.5-flash` (temperature 0.3) | Relationship extraction and answer generation |
+| **LLM** | LiteLLM with `gemini/gemini-3.5-flash` (temperature 0.3) | Relationship extraction and answer generation |
 | **Chat engine** | LlamaIndex `context` chat mode | Retrieves context on every turn and injects it into the prompt |
 | **Conversation memory** | `Memory` + AsyncPG (PostgreSQL) | Persistent chat history across runs |
 | **Observability** | Arize Phoenix (`phoenix.otel`, OpenInference LlamaIndex instrumentor) | Traces of every run |
@@ -144,7 +144,7 @@ Every tunable value lives directly in `Graph-self-make-youtube-reader-cmd.py`, s
 | **Retrieval depth** | `similarity_top_k=5` | Passed on to the graph retrievers for each question |
 | **Source text** | `include_text=True` | Each retrieved item combines the relationships with the source text they came from |
 | **Reranker** | `cross-encoder/ms-marco-MiniLM-L-2-v2`, `top_n=3` | Number of retrieved items (source nodes) that reach the LLM |
-| **LLM** | `gemini/gemini-2.5-flash`, `temperature=0.3` | The model for extraction and answers, and its randomness (a lower value gives more focused answers) |
+| **LLM** | `gemini/gemini-3.5-flash`, `temperature=0.3` | The model for extraction and answers, and its randomness (a lower value gives more focused answers) |
 | **LLM fallback** | A commented-out block in the script | Model fallback and retries are disabled. The block lists a Gemini model and a Groq model as fallbacks |
 | **Chat mode** | `context` | Retrieves context on every message |
 | **Graph store** | `Neo4jPropertyGraphStore` with `NEO4J_USERNAME`, `NEO4J_PASSWORD`, `NEO4J_URI`, `NEO4J_DATABASE` | Where the graph is stored and read from |
@@ -306,7 +306,7 @@ The Hybrid column follows the setup used in the benchmark repository.
 
 ### 📊 About the Benchmark Repository
 
-[rag-token-benchmark-vector-graph-hybrid](https://github.com/viochris/rag-token-benchmark-vector-graph-hybrid) builds the three architectures end to end on the same YouTube transcript and asks each of them the same three questions, the simple, analytical, and multi-hop ones listed under [Questions to Try](#-questions-to-try). Every turn reports prompt, completion, and total tokens plus an estimated cost in USD. All runs use `gemini-2.5-flash` with fallback disabled, so the model, the source, and the questions stay the same across the three.
+[rag-token-benchmark-vector-graph-hybrid](https://github.com/viochris/rag-token-benchmark-vector-graph-hybrid) builds the three architectures end to end on the same YouTube transcript and asks each of them the same three questions, the simple, analytical, and multi-hop ones listed under [Questions to Try](#-questions-to-try). Every turn reports prompt, completion, and total tokens plus an estimated cost in USD. All runs use `gemini-3.5-flash` with fallback disabled, so the model, the source, and the questions stay the same across the three.
 
 Results from that repository, shown as total tokens and estimated cost:
 
